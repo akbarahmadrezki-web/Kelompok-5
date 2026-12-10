@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang Cerpen – Media Pembelajaran Interaktif</title>
+<style>
+:root{--cream:#faf4e8;--cream2:#f1e7d3;--navy:#1f3a5f;--brown:#8b5e3c;--ink:#2a2a2a;--ok:#2e7d4f;--bad:#b3402f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.7}
+h1,h2,h3{color:var(--navy);line-height:1.25}
+header{background:var(--navy);position:sticky;top:0;z-index:10}
+.bar{max-width:1050px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.logo{color:#fff;font-weight:bold;font-size:1.2rem;cursor:pointer}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#e8dcc4;padding:7px 11px;border-radius:8px;font:inherit;font-size:.92rem;cursor:pointer}
+nav button:hover,nav button.on{background:var(--brown);color:#fff}
+main{max-width:1050px;margin:auto;padding:22px 16px 50px}
+.view{display:none}.view.on{display:block}
+.hero{background:linear-gradient(135deg,var(--navy),#2f5282);color:#fff;border-radius:18px;padding:42px 28px;text-align:center}
+.hero h1{color:#fff;font-size:2.3rem;margin:.2em 0}
+.hero p{max-width:640px;margin:0 auto 18px;color:#e8dcc4}
+.btn{background:var(--brown);color:#fff;border:0;padding:11px 22px;border-radius:10px;font:inherit;cursor:pointer;font-size:1rem}
+.btn:hover{opacity:.88}.btn.alt{background:var(--navy)}.btn.line{background:none;border:2px solid var(--brown);color:var(--brown)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:18px 0}
+.card{background:#fff;border:1px solid var(--cream2);border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card.click{cursor:pointer;transition:.2s}.card.click:hover{transform:translateY(-3px);border-color:var(--brown)}
+.ic{font-size:1.9rem}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.step{flex:1 1 140px;background:var(--cream2);border-radius:12px;padding:12px;text-align:center;font-size:.95rem}
+.step b{display:block;color:var(--brown)}
+.box{background:var(--cream2);border-left:5px solid var(--brown);padding:12px 16px;border-radius:8px;margin:14px 0}
+.todo{background:#fff3cd;border:2px dashed #c9a227;padding:12px 16px;border-radius:8px;margin:14px 0}
+.quote{background:#fff;border-left:4px solid var(--navy);padding:10px 14px;margin:10px 0;font-style:italic}
+table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid var(--cream2);padding:8px;text-align:left}th{background:var(--navy);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.opt{display:block;padding:9px 12px;margin:6px 0;border:1px solid #d9cdb4;border-radius:8px;background:#fff;cursor:pointer}
+.opt.right{background:#dff1e6;border-color:var(--ok)}.opt.wrong{background:#f7dcd7;border-color:var(--bad)}
+select,textarea{width:100%;padding:9px;border:1px solid #cdbf9f;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:64px}
+.fb{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.95rem}.fb.ok{background:#dff1e6;color:var(--ok)}.fb.no{background:#f7dcd7;color:var(--bad)}
+.vid{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--cream2);border:2px dashed var(--brown);border-radius:12px;min-height:160px;padding:16px;color:var(--brown)}
+.score{font-size:2.6rem;color:var(--navy);text-align:center}
+footer{text-align:center;color:#7a6a55;padding:20px;font-size:.9rem}
+@media(max-width:600px){.hero h1{font-size:1.7rem}.hero{padding:30px 16px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo" onclick="go('beranda')">👥 Kelompok 5</div>
+<nav id="nav"></nav></div></header>
+<main>
+
+<section id="beranda" class="view on">
+<div class="hero"><div style="font-size:2.6rem">📚</div><h1>Ruang Cerpen</h1>
+<p>Media pembelajaran interaktif Bahasa dan Sastra Indonesia untuk memahami, menganalisis, dan menulis cerita pendek.</p>
+<button class="btn" onclick="go('materi')">Mulai Belajar →</button></div>
+<h2>🎯 Tujuan Pembelajaran</h2>
+<div class="card"><ul>
+<li>Membaca cerpen berlatar sejarah Indonesia dan memahami nilai-nilai di dalamnya.</li>
+<li>Mengidentifikasi unsur intrinsik dan unsur ekstrinsik cerpen.</li>
+<li>Menyusun kerangka cerpen berdasarkan pengalaman pribadi.</li></ul></div>
+<h2>🧭 Alur Belajar</h2>
+<div class="steps">
+<div class="step"><b>1. Materi</b>Pelajari konsep</div><div class="step"><b>2. Video</b>Tonton contoh</div>
+<div class="step"><b>3. Latihan</b>Praktikkan</div><div class="step"><b>4. Evaluasi</b>Ukur pemahaman</div>
+<div class="step"><b>5. Rangkuman</b>Refleksikan</div></div>
+</section>
+
+<section id="materi" class="view">
+<h1>📘 Materi</h1><div id="mList" class="grid"></div><div id="mDetail"></div>
+</section>
+
+<section id="video" class="view">
+<h1>🎬 Video Pembelajaran</h1>
+<div class="box">Untuk menambahkan video, ubah daftar <code>DAFTAR_VIDEO</code> di bagian JavaScript (cari kata <b>EDIT DI SINI</b>) dengan tautan YouTube (video atau playlist).</div>
+<div id="vList"></div>
+<h2>📄 Contoh Cerpen</h2>
+<div class="card"><h3>“Tukang Cukur” – Budi Darma</h3>
+<p>Cerpen ini mengangkat kehidupan masyarakat dalam berbagai situasi sejarah Indonesia, termasuk masa pemberontakan PKI 1948 dan Agresi Militer Belanda II. Cerita ini memperlihatkan bagaimana perubahan politik dan konflik sejarah memengaruhi kehidupan masyarakat.</p>
+<div id="cerpenArea"></div></div>
+</section>
+
+<section id="latihan" class="view">
+<h1>✏️ Latihan</h1>
+<h2>A. Identifikasi Unsur Intrinsik</h2>
+<p>Bacalah kutipan, lalu pilih jawaban yang tepat.</p>
+<div id="idList"></div>
+<h2>B. Menyusun Kerangka Cerpen dari Pengalaman Pribadi</h2>
+<div class="box">Tulislah kerangka cerpen berdasarkan pengalamanmu sendiri mengikuti lima tahap alur.</div>
+<div class="card" id="kerangka"></div>
+</section>
+
+<section id="evaluasi" class="view">
+<h1>📝 Evaluasi</h1><div id="evBox"></div>
+</section>
+
+<section id="rangkuman" class="view">
+<h1>🗂️ Rangkuman</h1>
+<div class="card"><ul>
+<li><b>Cerpen berlatar sejarah</b> memadukan fakta sejarah dengan imajinasi pengarang.</li>
+<li><b>Unsur intrinsik</b> ada tujuh: tema, tokoh dan penokohan, sudut pandang, alur, latar, gaya bahasa, dan amanat.</li>
+<li><b>Unsur ekstrinsik</b> ada lima nilai: moral, sosial, budaya, politik, dan agama.</li>
+<li><b>Resensi</b> harus objektif dan memuat judul, identitas buku, sinopsis, kelebihan, kekurangan, dan penutup.</li>
+</ul></div>
+<h2>💭 Pertanyaan Reflektif</h2>
+<div class="card" id="refl"></div>
+</section>
+</main>
+<footer>Ruang Cerpen · Media Pembelajaran Bahasa dan Sastra Indonesia · Sumber: Cerdas Cergas Berbahasa dan Bersastra Indonesia Kelas XI (Kemendikbudristek, 2024)</footer>
+
+<script>
+/* ===== EDIT DI SINI: daftar video (isi url dengan tautan YouTube) ===== */
+const DAFTAR_VIDEO=[
+ {judul:"Playlist Video Pembelajaran",url:"https://youtube.com/playlist?list=PL2tnIkhaQfW9ScAf12CbT8KtnRjkG_wdJ&si=nyGxLu3Rx1Wx90hO"}
+];
+/* ===== EDIT DI SINI: tautan contoh cerpen ===== */
+const TAUTAN_CERPEN="https://indonesian.dalangpublishing.com/tukang-cukur";
+
+const TODO='<div class="todo">⚠️ <b>Bagian ini perlu dilengkapi.</b> Materi belum tersedia pada dokumen sumber.</div>';
+const li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const MATERI=[
+{ic:'🏛️',t:'Membaca Cerita Pendek dengan Latar Sejarah Indonesia',h:`
+<h3>Pengertian</h3><p>Membaca cerpen berlatar sejarah Indonesia merupakan kegiatan memahami karya sastra berbentuk prosa fiksi yang mengangkat peristiwa, suasana, atau kehidupan masyarakat pada masa lampau. Cerpen berlatar sejarah memadukan fakta sejarah dengan imajinasi pengarang.</p>
+<h3>Tujuan</h3>${li(['Mengenal berbagai peristiwa sejarah bangsa Indonesia.','Menumbuhkan rasa nasionalisme dan cinta tanah air.','Memahami kehidupan masyarakat pada masa lampau.','Mengambil nilai moral dari perjuangan para tokoh.','Mengembangkan kemampuan memahami dan menganalisis karya sastra.'])}
+<h3>Ciri-Ciri</h3>${li(['Menggunakan latar waktu yang berkaitan dengan sejarah Indonesia.','Menggambarkan kehidupan masyarakat pada masa lampau.','Menghadirkan tokoh nyata maupun tokoh rekaan.','Memiliki konflik yang berkaitan dengan keadaan pada zamannya.','Mengandung nilai perjuangan, persatuan, dan nasionalisme.','Memadukan fakta sejarah dengan unsur imajinasi.'])}
+<h3>Hal yang Diperhatikan Saat Membaca</h3>${li(['<b>Latar waktu:</b> mengetahui kapan peristiwa berlangsung.','<b>Latar tempat:</b> memahami lokasi peristiwa.','<b>Tokoh:</b> mengenali tokoh dan perannya.','<b>Peristiwa sejarah:</b> memahami kejadian sejarah yang menjadi latar.','<b>Pesan cerita:</b> menemukan amanat dan nilai kehidupan.'])}
+<h3>Langkah Membaca</h3>${li(['<b>Sebelum membaca:</b> membaca judul dan memperkirakan isi; mengenali periode sejarah yang menjadi latar.','<b>Ketika membaca:</b> membaca saksama; memperhatikan tokoh, latar, alur, dan konflik; mencatat peristiwa sejarah dan nilai.','<b>Setelah membaca:</b> menceritakan kembali isi; menentukan tema dan amanat; menghubungkan dengan fakta sejarah.'])}
+<h3>Contoh</h3><div class="quote">“Tukang Cukur” – Budi Darma. Cerpen ini mengangkat kehidupan masyarakat dalam berbagai situasi sejarah Indonesia, termasuk masa pemberontakan PKI 1948 dan Agresi Militer Belanda II.</div>
+<h3>Nilai dalam Cerpen Sejarah</h3><table><tr><th>Nilai</th><th>Makna</th></tr><tr><td>Nasionalisme</td><td>Cinta terhadap bangsa dan negara.</td></tr><tr><td>Patriotisme</td><td>Rela berkorban demi bangsa.</td></tr><tr><td>Persatuan</td><td>Menjaga kebersamaan.</td></tr><tr><td>Keberanian</td><td>Berani menghadapi tantangan.</td></tr><tr><td>Pengorbanan</td><td>Mengutamakan kepentingan bersama.</td></tr><tr><td>Kemanusiaan</td><td>Menghargai sesama manusia.</td></tr></table>
+<h3>Manfaat</h3>${li(['Menambah wawasan tentang sejarah Indonesia.','Menghargai perjuangan para pahlawan.','Menumbuhkan rasa cinta tanah air.','Melatih kemampuan berpikir kritis.','Memahami nilai moral dan kehidupan masyarakat masa lalu.'])}
+<div class="box"><b>Rangkuman kecil:</b> Membaca cerpen sejarah adalah cara menarik mengenal perjalanan bangsa; pembaca memperoleh pengetahuan sejarah sekaligus memahami nilai nasionalisme, persatuan, keberanian, dan pengorbanan.</div>`},
+{ic:'🧩',t:'Unsur-Unsur Intrinsik dalam Cerita Pendek',h:`
+<p>Unsur intrinsik adalah unsur pembangun yang berasal dari dalam cerita sehingga cerita menjadi satu kesatuan yang utuh. Terdapat tujuh unsur.</p>
+<h3>1. Tema</h3><p>Gagasan utama yang menjadi dasar pengembangan cerita. Terdiri atas <b>tema pokok</b> (dasar keseluruhan cerita) dan <b>tema tambahan</b> (gagasan pendukung).<br><i>Contoh:</i> cerita perjuangan anak meraih cita-cita bertema pokok perjuangan dan pendidikan.</p>
+<h3>2. Tokoh dan Penokohan</h3><p>Tokoh adalah pelaku dalam cerita; penokohan adalah cara pengarang menggambarkan wataknya.</p>${li(['Berdasarkan peran: <b>tokoh utama</b> dan <b>tokoh pendukung</b>.','Berdasarkan watak: <b>protagonis</b> (sifat baik), <b>antagonis</b> (sifat buruk/bertentangan dengan protagonis), <b>campuran</b> (perpaduan baik dan buruk).'])}
+<h3>3. Sudut Pandang</h3>${li(['<b>Orang pertama (akuan):</b> pengarang seolah terlibat langsung; memakai “aku” atau “saya”. <i>Contoh:</i> “Aku berjalan menyusuri jalan menuju rumah.”','<b>Orang ketiga (diaan):</b> pengarang di luar cerita; memakai “dia”, “ia”, atau nama tokoh. <i>Contoh:</i> “Rina berjalan menyusuri jalan menuju rumah.”'])}
+<h3>4. Alur</h3>${li(['<b>Pengenalan (orientasi):</b> memperkenalkan tokoh, latar, dan situasi awal.','<b>Kemunculan konflik:</b> masalah mulai muncul.','<b>Konflik memuncak (klimaks):</b> keadaan paling menegangkan.','<b>Konflik menurun (antiklimaks):</b> ketegangan berkurang dan mulai ada jalan keluar.','<b>Penyelesaian (resolusi):</b> menjelaskan bagaimana konflik diselesaikan.'])}
+<h3>5. Latar</h3>${li(['<b>Latar tempat:</b> rumah, sekolah, pasar, hutan.','<b>Latar waktu:</b> pagi, siang, malam, atau tahun tertentu.','<b>Latar suasana:</b> sedih, bahagia, menegangkan, menakutkan.'])}
+<h3>6. Gaya Bahasa</h3><p>Cara pengarang menggunakan bahasa untuk menciptakan suasana tertentu.<br><i>Contoh:</i> “Angin malam berbisik lembut di telingaku” memberi kesan suasana malam yang tenang.</p>
+<h3>7. Amanat</h3><p>Pesan pengarang kepada pembaca. Dapat <b>tersurat</b> (disampaikan langsung) atau <b>tersirat</b> (melalui peristiwa, tindakan, atau pengalaman tokoh).</p>
+<div class="box"><b>Rangkuman kecil:</b> Tujuh unsur intrinsik: tema, tokoh dan penokohan, sudut pandang, alur, latar, gaya bahasa, dan amanat; semuanya saling berkaitan membangun cerita.</div>`},
+{ic:'🌍',t:'Unsur-Unsur Ekstrinsik dalam Cerita Pendek',h:`
+<p>Unsur ekstrinsik berasal dari luar karya sastra tetapi memengaruhi pembentukan dan isi cerita. Unsur ini berkaitan dengan kehidupan pengarang dan lingkungan masyarakat yang melatarbelakangi lahirnya karya. Dalam cerpen, unsur ini dikenali melalui nilai-nilai kehidupan. Terdapat lima nilai.</p>
+<table><tr><th>Nilai</th><th>Penjelasan</th><th>Contoh</th></tr>
+<tr><td>Moral</td><td>Baik dan buruknya perilaku manusia.</td><td>Jujur, bertanggung jawab, menghormati orang tua, tidak berbohong.</td></tr>
+<tr><td>Sosial</td><td>Hubungan antarmanusia dalam masyarakat.</td><td>Tolong-menolong, gotong royong, menghargai pendapat orang lain.</td></tr>
+<tr><td>Budaya</td><td>Adat istiadat, tradisi, kebiasaan, cara hidup.</td><td>Melestarikan tradisi daerah, menghormati adat, menjaga kebudayaan setempat.</td></tr>
+<tr><td>Politik</td><td>Kekuasaan, pemerintahan, kepemimpinan, hak dan kewajiban warga.</td><td>Memperjuangkan keadilan, menghargai hak orang lain, menaati peraturan.</td></tr>
+<tr><td>Agama</td><td>Ajaran dan keyakinan manusia terhadap Tuhan.</td><td>Beribadah, bersyukur, bersabar, menghormati perbedaan agama.</td></tr></table>
+<p><small>Sumber: Cerdas Cergas Berbahasa dan Bersastra Indonesia SMA/SMK Kelas XI, hlm. 74.</small></p>
+<div class="box"><b>Rangkuman kecil:</b> Unsur ekstrinsik berupa nilai moral, sosial, budaya, politik, dan agama yang memberi pelajaran bagi kehidupan sehari-hari.</div>`}
+];
+
+const IDENT=[
+{q:'Kutipan A: “Siap-siap saja,” kucoba setenang mungkin meski dadaku tentu saja kembali bergolak. … Bersama Rahing, bersama Laskar Andi Makassau lainnya, aku pernah berjuang sebelum kemerdekaan … Aku menepuk pundaknya …',
+ k:[{l:'Sudut pandang',o:['Orang pertama (akuan)','Orang ketiga (diaan)'],a:0,e:'Terdapat kata “aku”, “kucoba”, dan “dadaku”, sehingga memakai sudut pandang orang pertama.'},
+    {l:'Latar tempat',o:['Bacukikki, Afdeling Parepare (Sulawesi Selatan)','Getas Pejaten, Kudus','Jalan Daendels'],a:0,e:'Kutipan menyebut kampung di Bacukikki, jantung Afdeling Parepare.'}]},
+{q:'Kutipan B: Gito, anak Getas Pejaten, kawasan pinggiran kota Kudus, setiap hari … berjalan kaki pergi pulang hampir empat belas kilo, ke sekolahnya, sekolah dasar di Jalan Daendels.',
+ k:[{l:'Sudut pandang',o:['Orang pertama (akuan)','Orang ketiga (diaan)'],a:1,e:'Pengarang menyebut tokoh dengan nama “Gito” dan “dia”, sehingga memakai sudut pandang orang ketiga.'},
+    {l:'Latar tempat',o:['Bacukikki, Afdeling Parepare (Sulawesi Selatan)','Getas Pejaten, Kudus','Pasar kota besar'],a:1,e:'Kutipan menyebut Getas Pejaten, pinggiran kota Kudus.'}]}
+];
+const ALUR=['Pengenalan (orientasi)','Kemunculan konflik','Konflik memuncak (klimaks)','Konflik menurun (antiklimaks)','Penyelesaian (resolusi)'];
+
+const SOAL=[
+{q:'Menurut KBBI, cerpen adalah kisahan pendek dengan jumlah kata kurang dari ....',o:['1.000','5.000','10.000','20.000'],a:2,p:'Menurut KBBI, cerpen adalah kisahan pendek dengan jumlah kata kurang dari 10.000.'},
+{q:'Tokoh yang berwatak baik dan mewakili sifat-sifat kebaikan disebut tokoh ....',o:['antagonis','protagonis','campuran','tambahan'],a:1,p:'Tokoh protagonis mewakili sifat-sifat baik.'},
+{q:'Tahap alur ketika tokoh mulai menghadapi permasalahan disebut ....',o:['orientasi','kemunculan konflik','antiklimaks','resolusi'],a:1,p:'Pada tahap kemunculan konflik (rising action), masalah mulai dialami tokoh.'},
+{q:'Bagian resensi yang berisi ringkasan isi karya disebut ....',o:['identitas','sinopsis','kelebihan','penutup'],a:1,p:'Sinopsis adalah ringkasan isi karya.'},
+{q:'Resensi yang baik harus bersifat ....',o:['subjektif','objektif','persuasif','emosional'],a:1,p:'Resensi harus ditulis secara objektif dengan memperhatikan struktur karya.'},
+{k:'“Siap-siap saja,” kucoba setenang mungkin meski dadaku tentu saja kembali bergolak. Dari Makassar baru saja kudengar kabar kalau mereka kembali ingin menguasai pusat-pusat perlawanan di Sulawesi Selatan, kabar itu tiba beberapa minggu sebelum Rahing menyusulkan kabar tentang ketibaan pasukan khusus Depot Speciale Troepen DST, KNIL, yang mulai bergerak ke kampung kami ini; di Bacukikki, jantung Afdeling Parepare.',
+ q:'Peristiwa sejarah yang melatarbelakangi penggalan cerpen tersebut adalah ....',o:['pemberontakan PKI di Madiun','kekejaman pasukan Westerling di Sulawesi Selatan','peristiwa Gerakan 30 September','Konferensi Meja Bundar di Den Haag'],a:1,p:'Kutipan menyebut pasukan khusus DST, KNIL, di Sulawesi Selatan, yang dikenal sebagai pasukan Westerling. (Kunci jawaban disimpulkan dari kutipan; mohon verifikasi dengan dosen.)'},
+{k:'Gito, anak Getas Pejaten, kawasan pinggiran kota Kudus, setiap hari, kecuali Minggu dan hari libur, berjalan kaki pergi pulang hampir empat belas kilo, ke sekolahnya, sekolah dasar di Jalan Daendels. Karena banyak jalan menuju ke sekolahnya, Gito bisa memilih jalan mana yang paling disukainya. Kalau perlu, dia juga lewat jalan-jalan kecil yang lebih jauh, untuk menyenangkan hatinya.',
+ q:'Sudut pandang yang digunakan pengarang pada penggalan tersebut adalah ....',o:['orang pertama pelaku utama','orang pertama pelaku sampingan','orang ketiga serba tahu','orang ketiga terbatas'],a:2,p:'Pengarang berada di luar cerita dan mengetahui perasaan tokoh (“untuk menyenangkan hatinya”), sehingga orang ketiga serba tahu. (Kunci disimpulkan; mohon verifikasi dengan dosen.)'},
+{k:'… Kalau perlu, dia juga lewat jalan-jalan kecil yang lebih jauh, untuk menyenangkan hatinya.',
+ q:'Ungkapan “untuk menyenangkan hatinya” dalam kutipan tersebut memberikan gambaran gaya bahasa pengarang yang ....',o:['Menghadirkan suasana menegangkan melalui gambaran perjalanan tokoh.','Menghadirkan suasana menyedihkan melalui penderitaan tokoh.','Menghadirkan kesan ringan dan menyenangkan melalui kebiasaan tokoh.','Menghadirkan suasana romantis melalui hubungan antartokoh.'],a:2,p:'Tokoh memilih jalan demi kesenangannya, sehingga kesan yang muncul ringan dan menyenangkan.'},
+{k:'Judul Buku: Tanah Air Cerpen Pilihan Kompas 2016 · Penerbit: Kompas Media Nusantara 2017 · Penulis: Putu Fajar Arcana · Tahun Terbit: 2017 · Jumlah Halaman: 186 · Jenis Buku: Fiksi · ISBN 978-602-412-254-6',
+ q:'Berdasarkan data tersebut, bagian resensi yang memuat informasi di atas termasuk bagian ....',o:['Orientasi','Identitas karya','Sinopsis','Evaluasi'],a:1,p:'Identitas buku memuat judul, penerbit, penulis, tahun terbit, jumlah halaman, jenis buku, dan nomor ISBN.'}
+];
+const ESAI=['Jelaskan perbedaan cerpen dengan novel berdasarkan ciri-cirinya!','Sebutkan enam bagian struktur resensi dan jelaskan isi masing-masing!'];
+const REFL=['Peristiwa sejarah apa yang paling menarik bagimu setelah membaca cerpen berlatar sejarah, dan mengapa?','Unsur intrinsik mana yang menurutmu paling sulit dikenali? Bagaimana cara mengatasinya?','Nilai kehidupan apa yang dapat kamu terapkan dalam kehidupan sehari-hari?','Pengalaman pribadi apa yang cocok kamu jadikan cerpen?'];
+
+const $=s=>document.querySelector(s);
+const VIEWS=[['beranda','🏠 Beranda'],['materi','📘 Materi'],['video','🎬 Video'],['latihan','✏️ Latihan'],['evaluasi','📝 Evaluasi'],['rangkuman','🗂️ Rangkuman']];
+$('#nav').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" onclick="go('${v[0]}')">${v[1]}</button>`).join('');
+function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ if(v==='materi'){$('#mDetail').innerHTML='';$('#mList').style.display='grid'}
+ window.scrollTo({top:0,behavior:'smooth'})}
+/* Materi */
+$('#mList').innerHTML=MATERI.map((m,i)=>`<div class="card click" onclick="openM(${i})"><div class="ic">${m.ic}</div><h3>${m.t}</h3><span style="color:var(--brown)">Buka materi →</span></div>`).join('');
+function openM(i){const m=MATERI[i];$('#mList').style.display='none';
+ $('#mDetail').innerHTML=`<button class="btn line" onclick="go('materi')">← Kembali</button><div class="card" style="margin-top:12px"><h2>${m.ic} ${m.t}</h2>${m.h}</div>
+ <p>${i>0?`<button class="btn line" onclick="openM(${i-1})">← Sebelumnya</button> `:''}${i<MATERI.length-1?`<button class="btn" onclick="openM(${i+1})">Berikutnya →</button>`:`<button class="btn alt" onclick="go('latihan')">Ke Latihan →</button>`}</p>`;
+ window.scrollTo({top:0,behavior:'smooth'})}
+/* Video */
+function embed(u){u=u.trim();let m=u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);return m?'https://www.youtube.com/embed/'+m[1]:u}
+$('#vList').innerHTML=DAFTAR_VIDEO.map(v=>`<div class="card" style="margin-bottom:14px"><h3>🎬 ${v.judul}</h3>${v.url?`<p>Tonton video pembelajaran melalui tautan playlist berikut.</p><p><a class="btn" style="text-decoration:none;display:inline-block" href="${v.url}" target="_blank" rel="noopener">▶ Buka Playlist di YouTube</a></p><p><small>Tautan akan terbuka di tab baru.</small></p>`:'<div class="ph">Tautan video belum ditambahkan. Isi <code>DAFTAR_VIDEO</code>.</div>'}</div>`).join('');
+$('#cerpenArea').innerHTML=TAUTAN_CERPEN?`<p><a class="btn" style="text-decoration:none;display:inline-block" href="${TAUTAN_CERPEN}" target="_blank" rel="noopener">📖 Baca Cerpen “Tukang Cukur”</a></p><p><small>Tautan akan terbuka di tab baru.</small></p>`:'<div class="ph">Tautan cerpen belum ditambahkan. Isi variabel <code>TAUTAN_CERPEN</code>.</div>';
+/* Latihan A */
+$('#idList').innerHTML=IDENT.map((d,i)=>`<div class="card" style="margin-bottom:14px"><div class="quote">${d.q}</div>${d.k.map((k,j)=>`<p><b>${k.l}</b><select id="i${i}_${j}"><option value="">-- pilih --</option>${k.o.map((o,n)=>`<option value="${n}">${o}</option>`).join('')}</select></p><div id="f${i}_${j}"></div>`).join('')}<button class="btn" onclick="cekI(${i})">Periksa Jawaban</button></div>`).join('');
+function cekI(i){IDENT[i].k.forEach((k,j)=>{const v=$(`#i${i}_${j}`).value,f=$(`#f${i}_${j}`);
+ if(v==='')f.innerHTML='<div class="fb no">Pilih jawaban terlebih dahulu.</div>';
+ else if(+v===k.a)f.innerHTML='<div class="fb ok">✅ Benar. '+k.e+'</div>';
+ else f.innerHTML='<div class="fb no">❌ Belum tepat. Petunjuk: '+k.e+'</div>'})}
+/* Latihan B */
+$('#kerangka').innerHTML=`<p><b>Judul/tema pengalaman</b><textarea id="kt" placeholder="Pengalaman apa yang akan kamu ceritakan?"></textarea></p>`+ALUR.map((a,i)=>`<p><b>${i+1}. ${a}</b><textarea id="ka${i}"></textarea></p>`).join('')+`<button class="btn" onclick="cekK()">Periksa Kerangka</button><div id="kf"></div>`;
+function cekK(){const ids=['kt',...ALUR.map((_,i)=>'ka'+i)],nm=['Judul/tema',...ALUR];let kos=[],pdk=[];
+ ids.forEach((id,i)=>{const n=$('#'+id).value.trim().length;if(!n)kos.push(nm[i]);else if(n<15)pdk.push(nm[i])});
+ let h='';if(kos.length)h+=`<div class="fb no">Bagian yang masih kosong: ${kos.join(', ')}.</div>`;
+ if(pdk.length)h+=`<div class="fb no">Bagian yang masih terlalu singkat: ${pdk.join(', ')}. Tambahkan rincian peristiwa.</div>`;
+ if(!kos.length&&!pdk.length)h='<div class="fb ok">✅ Kerangkamu sudah lengkap, mencakup lima tahap alur. Periksa kembali agar konflik pada tahap ke-2 berkembang menjadi klimaks pada tahap ke-3 dan terselesaikan pada tahap ke-5.</div>';
+ $('#kf').innerHTML=h}
+/* Evaluasi */
+let jw={};
+function renderEv(){jw={};$('#evBox').innerHTML=`<div class="box">Jawablah ${SOAL.length} soal berikut. Skor ditampilkan otomatis setelah kamu menekan tombol <b>Selesai</b>.</div>`+SOAL.map((s,i)=>`<div class="card" style="margin-bottom:14px" id="q${i}"><b>${i+1}. ${s.q}</b>${s.k?`<div class="quote">${s.k}</div>`:''}${s.o.map((o,n)=>`<label class="opt"><input type="radio" name="s${i}" value="${n}" onchange="jw[${i}]=${n}"> ${String.fromCharCode(65+n)}. ${o}</label>`).join('')}<div class="rv"></div></div>`).join('')+`<button class="btn" onclick="selesai()">Selesai &amp; Lihat Skor</button><div id="hasil"></div>
+<h2>Soal Esai</h2><div class="card">${ESAI.map((e,i)=>`<p><b>${i+1}. ${e}</b></p>`).join('')}<div class="todo">⚠️ Kunci jawaban esai perlu dilengkapi (tidak tersedia pada dokumen sumber). Esai tidak dinilai otomatis.</div></div>`}
+function selesai(){if(Object.keys(jw).length<SOAL.length&&!confirm('Masih ada soal yang belum dijawab. Tetap selesaikan?'))return;
+ let b=0;SOAL.forEach((s,i)=>{const c=$('#q'+i),ls=c.querySelectorAll('.opt');ls.forEach((l,n)=>{const r=l.querySelector('input');r.disabled=true;if(n===s.a)l.classList.add('right');else if(jw[i]===n)l.classList.add('wrong')});
+ const ok=jw[i]===s.a;if(ok)b++;
+ c.querySelector('.rv').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'✅ Benar.':'❌ '+(jw[i]===undefined?'Tidak dijawab.':'Salah.')} Jawaban benar: <b>${String.fromCharCode(65+s.a)}. ${s.o[s.a]}</b><br>Pembahasan: ${s.p}</div>`});
+ const sk=Math.round(b/SOAL.length*100);
+ $('#hasil').innerHTML=`<div class="card" style="margin-top:14px"><div class="score">${sk}</div><p style="text-align:center">Benar ${b} dari ${SOAL.length} soal.</p><p style="text-align:center"><button class="btn alt" onclick="renderEv();window.scrollTo({top:0})">🔄 Ulangi Evaluasi</button></p></div>`;
+ $('#hasil').scrollIntoView({behavior:'smooth'})}
+renderEv();
+$('#refl').innerHTML=REFL.map((r,i)=>`<p><b>${i+1}. ${r}</b><textarea placeholder="Tulis refleksimu di sini..."></textarea></p>`).join('');
+go('beranda');
+</script>
+</body>
+</html>
